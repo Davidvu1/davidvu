@@ -85,30 +85,13 @@
   visibility: hidden;
 }
 
-/* Each entry: note on one side of the line, dates on the other */
+/* Each entry: note on the left of the line, dates on the right */
 .timeline-entry {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 144px;
   align-items: start;
-}
-
-.timeline-entry--left .timeline-note {
-  grid-area: 1 / 1;
-}
-
-.timeline-entry--left .timeline-meta {
-  grid-area: 1 / 2;
-}
-
-.timeline-entry--right .timeline-note {
-  grid-area: 1 / 2;
-}
-
-.timeline-entry--right .timeline-meta {
-  grid-area: 1 / 1;
-  text-align: right;
 }
 
 /* Dates and location, set straight on the background */
@@ -142,19 +125,11 @@
 .timeline-wire {
   position: absolute;
   top: 45px;
+  right: calc(50% + 38px);
   width: 34px;
   height: 2px;
   background: #5f85db;
-}
-
-.timeline-entry--left .timeline-wire {
-  right: calc(50% + 38px);
   transform-origin: right;
-}
-
-.timeline-entry--right .timeline-wire {
-  left: calc(50% + 38px);
-  transform-origin: left;
 }
 
 .timeline-company {
@@ -250,11 +225,9 @@
   }
 
   /* Dates sit above the note, level with the marker */
-  .timeline-meta,
-  .timeline-entry--right .timeline-meta {
+  .timeline-meta {
     order: -1;
     padding-top: 2px;
-    text-align: left;
   }
 
   .timeline-date {

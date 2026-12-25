@@ -43,14 +43,13 @@ const Experience = () => {
 
         q('.timeline-entry').forEach((entry) => {
           const part = gsap.utils.selector(entry)
-          // Notes unroll away from the line
-          const opensLeft = !conditions.isMobile && entry.matches('.timeline-entry--left')
           const reveal = gsap.timeline({ paused: true })
             .from(part('.timeline-marker'), { scale: 0, duration: 0.35, ease: 'back.out(1.7)' })
             .from(part('.timeline-wire'), { scaleX: 0, duration: 0.15, ease: 'none' }, 0.2)
+            // Notes unroll away from the line, which is on their left on mobile
             .fromTo(
               part('.timeline-note'),
-              { clipPath: opensLeft ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' },
+              { clipPath: conditions.isDesktop ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' },
               { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.out' },
               0.3
             )
@@ -90,10 +89,7 @@ const Experience = () => {
           <div className="timeline-tip" />
 
           {entries.map((exp, index) => (
-            <div
-              key={index}
-              className={`timeline-entry ${index % 2 === 0 ? 'timeline-entry--left' : 'timeline-entry--right'}`}
-            >
+            <div key={index} className="timeline-entry">
               <div className="timeline-note">
                 <h3 className="timeline-company">{exp.e_name}</h3>
                 <p className="timeline-role">{exp.e_desc}</p>
