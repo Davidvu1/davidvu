@@ -1,6 +1,7 @@
 .experience-section {
   background: #26282b;
-  padding: 128px 32px;
+  /* Wide side padding keeps entries clear of the scroll progress bar */
+  padding: 128px 72px;
 }
 
 .experience-inner {
@@ -56,162 +57,129 @@
   border-radius: 2px;
 }
 
-/* Each timeline entry */
+/* Faint track behind the line that gets drawn on scroll */
+.experience-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Glowing tip that leads the line; shown only while the animation is active */
+.timeline-tip {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px 4px #90b8f8, 0 0 40px 12px #5f85db;
+  z-index: 1;
+  visibility: hidden;
+}
+
+/* Each entry: note on one side of the line, dates on the other */
 .timeline-entry {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  min-height: 144px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 144px;
+  align-items: start;
 }
 
-/* Content block — message-bubble style */
-.timeline-content {
-  position: relative;
-  width: calc(50% - 64px);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px 28px;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.35);
+.timeline-entry--left .timeline-note {
+  grid-area: 1 / 1;
 }
 
-/* Left entry: gray bubble, tail points right toward the timeline */
-.timeline-entry--left .timeline-content {
+.timeline-entry--left .timeline-meta {
+  grid-area: 1 / 2;
+}
+
+.timeline-entry--right .timeline-note {
+  grid-area: 1 / 2;
+}
+
+.timeline-entry--right .timeline-meta {
+  grid-area: 1 / 1;
   text-align: right;
-  background: #353941;
 }
 
-.timeline-entry--left .timeline-content::after {
-  content: '';
-  position: absolute;
-  right: -14px;
-  top: 36px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 10px 0 10px 14px;
-  border-color: transparent transparent transparent #353941;
-}
-
-/* Right entry: accent-blue bubble, tail points left toward the timeline */
-.timeline-entry--right .timeline-content {
-  margin-left: calc(50% + 64px);
-  text-align: left;
-  background: #5f85db;
-}
-
-.timeline-entry--right .timeline-content::after {
-  content: '';
-  position: absolute;
-  left: -14px;
-  top: 36px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 10px 14px 10px 0;
-  border-color: transparent #5f85db transparent transparent;
-}
-
-/* Text contrast on the blue bubble */
-.timeline-entry--right .timeline-date {
-  color: #ffffff;
-  opacity: 0.9;
-}
-
-.timeline-entry--right .timeline-role {
-  color: #ffffff;
-}
-
-.timeline-entry--right .timeline-company {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.timeline-entry--right .timeline-location {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.timeline-entry--right .timeline-bullets li {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.timeline-entry--right .timeline-bullets li::marker {
-  color: #ffffff;
+/* Dates and location, set straight on the background */
+.timeline-meta {
+  padding-top: 20px;
 }
 
 .timeline-date {
   font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #90b8f8;
-  display: block;
-}
-
-.timeline-role {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
   color: #e2e2e6;
-  line-height: 1.33;
-}
-
-.timeline-company {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #c3c6d3;
 }
 
 .timeline-location {
   font-family: 'Inter', 'Outfit', sans-serif;
-  font-weight: 400;
-  font-size: 14px;
-  color: #c3c6d3;
-  opacity: 0.8;
-}
-
-.timeline-bullets {
-  margin-top: 12px;
-  padding-left: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  list-style: disc;
-}
-
-.timeline-bullets li {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-size: 14px;
-  color: #c3c6d3;
+  font-size: 15px;
   line-height: 1.5;
+  color: #a3a7b5;
 }
 
-.timeline-bullets li::marker {
-  color: #90b8f8;
+/* Note */
+.timeline-note {
+  background: #1b1d20;
+  border-radius: 3px;
+  padding: 26px 28px;
 }
 
-/* Right-align bullet list for left entries */
-.timeline-entry--left .timeline-bullets {
-  padding-left: 0;
-  padding-right: 16px;
-  list-style: none;
-}
-
-.timeline-entry--left .timeline-bullets li {
-  position: relative;
-  padding-right: 16px;
-}
-
-.timeline-entry--left .timeline-bullets li::after {
-  content: '•';
+/* Wire running from the logo to the note */
+.timeline-wire {
   position: absolute;
-  right: 0;
-  top: 0;
-  color: #90b8f8;
+  top: 45px;
+  width: 34px;
+  height: 2px;
+  background: #5f85db;
+}
+
+.timeline-entry--left .timeline-wire {
+  right: calc(50% + 38px);
+  transform-origin: right;
+}
+
+.timeline-entry--right .timeline-wire {
+  left: calc(50% + 38px);
+  transform-origin: left;
+}
+
+.timeline-company {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: clamp(22px, 2.2vw, 28px);
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.timeline-role {
+  margin-top: 4px;
+  font-family: 'Inter', 'Outfit', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #a3a7b5;
+}
+
+.timeline-summary {
+  margin-top: 18px;
+  font-family: 'Inter', 'Outfit', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #d4d6de;
 }
 
 /* Circular marker on center line */
@@ -230,7 +198,6 @@
   justify-content: center;
   overflow: hidden;
   z-index: 2;
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
 }
 
 .timeline-marker-logo {
@@ -259,89 +226,59 @@
   }
 
   .experience-timeline {
-    padding-left: 48px;
-    gap: 64px;
+    padding-left: 64px;
+    gap: 56px;
   }
 
-  /* Hide center line, show left line */
-  .timeline-center-line {
-    display: none;
-  }
-
+  /* Line, track and tip move to the left edge, under the markers */
+  .timeline-center-line,
   .experience-timeline::before {
-    content: '';
-    position: absolute;
-    left: 3px;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: #90b8f8;
-    border-radius: 9999px;
+    left: 22px;
+    margin-left: 0;
+    transform: none;
+  }
+
+  .timeline-tip {
+    left: 24px;
   }
 
   .timeline-entry {
-    display: block;
-    min-height: unset;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
   }
 
-  /* Both left & right entries: full-width bubble */
-  .timeline-entry--left .timeline-content,
-  .timeline-entry--right .timeline-content {
-    width: calc(100% - 16px);
-    margin-left: 16px;
-    padding: 20px 24px;
+  /* Dates sit above the note, level with the marker */
+  .timeline-meta,
+  .timeline-entry--right .timeline-meta {
+    order: -1;
+    padding-top: 2px;
     text-align: left;
-    border-radius: 18px;
-  }
-
-  /* Tail always points left toward the vertical line/marker */
-  .timeline-entry--left .timeline-content::after,
-  .timeline-entry--right .timeline-content::after {
-    left: -14px;
-    right: auto;
-    bottom: auto;
-    top: 24px;
-    border-width: 10px 14px 10px 0;
-  }
-
-  .timeline-entry--left .timeline-content::after {
-    border-color: transparent #353941 transparent transparent;
-  }
-
-  .timeline-entry--right .timeline-content::after {
-    border-color: transparent #5f85db transparent transparent;
-  }
-
-  .timeline-marker {
-    left: -50px;
-    transform: none;
-    top: 4px;
-    width: 48px;
-    height: 48px;
-    border-width: 2px;
-  }
-
-  /* Reset left-entry bullets to standard left-aligned disc */
-  .timeline-entry--left .timeline-bullets {
-    padding-left: 16px;
-    padding-right: 0;
-    list-style: disc;
-  }
-
-  .timeline-entry--left .timeline-bullets li {
-    padding-right: 0;
-  }
-
-  .timeline-entry--left .timeline-bullets li::after {
-    display: none;
   }
 
   .timeline-date {
-    font-size: 10px;
-    margin-bottom: 4px;
+    font-size: 17px;
   }
 
-  .timeline-role {
-    font-size: 20px;
+  .timeline-location {
+    font-size: 14px;
+  }
+
+  .timeline-wire {
+    display: none;
+  }
+
+  .timeline-note {
+    padding: 20px;
+  }
+
+  .timeline-marker {
+    left: -64px;
+    transform: none;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    border-width: 2px;
   }
 }

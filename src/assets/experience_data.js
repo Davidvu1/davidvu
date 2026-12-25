@@ -6,25 +6,21 @@ const Experience_Data = [
 
 {
     e_name: "IBM",
-    e_desc: "Software Developer Intern",
+    e_desc: "Software Engineer Intern",
     e_date: "May 2026 - May 2027",
     e_place: "Toronto, Canada",
     e_back_title: "",
-    e_bullets: [
-        "Cloud Infrastructure/Distributed Systems for IBM Concert"
-    ],
+    e_summary: "Cloud Infrastructure/Distributed Systems for IBM Concert",
     e_image: ibmLogo
 },
 
 {
     e_name: "CIBC",
-    e_desc: "Software Developer Intern",
+    e_desc: "Software Engineer Intern",
     e_date: "January 2026 - April 2026",
     e_place: "Toronto, Canada",
     e_back_title: "Digital Core Team",
-    e_bullets: [
-        "Shipped features for back-office software and core banking"
-    ],
+    e_summary: "Shipped features for back-office software and core banking",
     e_image: cibcLogo
 },
 
@@ -34,9 +30,7 @@ const Experience_Data = [
     e_date: "May 2025 - July 2025",
     e_place: "Ho Chi Minh City, Vietnam",
     e_back_title: "What I did at Sendo Farm:",
-    e_bullets: [
-        "Shipped internal tools integrated with AI technologies"
-    ],
+    e_summary: "Shipped internal tools integrated with AI technologies",
     e_image: sendoFarmLogo
 },
 
