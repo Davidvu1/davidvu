@@ -1,0 +1,16 @@
+.not-found-page {
+  min-height: 100vh;
+  max-width: calc(640px + 2 * var(--page-x));
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + var(--space-9)) var(--page-x) var(--section-y);
+}
+
+.not-found-page-text {
+  margin-top: var(--space-4);
+}
+
+.not-found-page-text a {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Both fonts are under the SIL Open Font License */
+@font-face {
+  font-family: 'Zilla Slab';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/zilla-slab-600-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./assets/fonts/source-sans-3-latin.woff2') format('woff2');
+}
+
 :root {
   /* Type */
   --font-heading: 'Zilla Slab', Georgia, serif;

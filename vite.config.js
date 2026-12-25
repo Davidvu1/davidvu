@@ -8,5 +8,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  base: '/'
+  base: '/',
+  // Bundled into the prerender build, because Node can't import gsap's ES modules directly
+  ssr: {
+    noExternal: ['gsap'],
+  },
 })

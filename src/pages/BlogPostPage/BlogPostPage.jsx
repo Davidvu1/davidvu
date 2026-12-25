@@ -1,13 +1,14 @@
 import React from 'react'
-import { Link, useParams, Navigate } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Blog_Data from '../../assets/blog_data'
+import NotFoundPage from '../NotFoundPage/NotFoundPage'
 import './BlogPostPage.css'
 
 const BlogPostPage = () => {
   const { slug } = useParams()
   const post = Blog_Data.find((p) => p.b_slug === slug)
 
-  if (!post) return <Navigate to="/blog" replace />
+  if (!post) return <NotFoundPage />
 
   const postImageEntries = post.b_images && typeof post.b_images === 'object'
     ? Object.entries(post.b_images)
@@ -126,6 +127,7 @@ const BlogPostPage = () => {
             src={resolvedSrc}
             alt={altTextRaw || post.b_title}
             className="post-page-content-image"
+            loading="lazy"
             style={imageStyle}
           />
         )

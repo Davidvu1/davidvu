@@ -28,7 +28,7 @@ const Blog = () => {
 
             return (
               <Link key={post.b_slug} to={`/blog/${post.b_slug}`} className="blog-post">
-                {previewImage && <img src={previewImage} alt="" className="blog-post-image" />}
+                {previewImage && <img src={previewImage} alt="" className="blog-post-image" loading="lazy" />}
                 <div className="blog-post-text">
                   <h3 className="blog-post-title">{post.b_title}</h3>
                   <time className="blog-post-date">{post.b_date}</time>

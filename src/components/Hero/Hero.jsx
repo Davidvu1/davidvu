@@ -1,7 +1,7 @@
 import React from 'react'
 import './Hero.css'
-import profile_img from '../../assets/profile/profile_img.png'
-import me_img from '../../assets/profile/me_in_dist.png'
+import profile_img from '../../assets/profile/profile_img.webp'
+import me_img from '../../assets/profile/me_in_dist.webp'
 import github from '../../assets/social-icons/Orion_github.svg'
 import linkedin from '../../assets/social-icons/linkedin.svg'
 import email from '../../assets/social-icons/envelope.svg'
@@ -51,7 +51,7 @@ const Hero = () => {
             <img src={me_img} alt="" />
           </div>
           <div className="hero-sticker hero-sticker--front">
-            <img src={profile_img} alt="David Vu" />
+            <img src={profile_img} alt="David Vu" fetchPriority="high" />
           </div>
         </div>
       </div>

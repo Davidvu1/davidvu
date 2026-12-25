@@ -23,9 +23,9 @@ const Projects = () => {
                 className="project-media"
                 aria-label={`${project.p_name} on GitHub`}
               >
-                <img src={project.p_img} alt={project.p_img_alt} className="project-img" />
+                <img src={project.p_img} alt={project.p_img_alt} className="project-img" loading="lazy" />
                 {project.p_img_hover && (
-                  <img src={project.p_img_hover} alt="" className="project-img project-img--hover" />
+                  <img src={project.p_img_hover} alt="" className="project-img project-img--hover" loading="lazy" />
                 )}
               </a>
 

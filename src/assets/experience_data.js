@@ -1,6 +1,6 @@
-import sendoFarmLogo from "../assets/timeline/sendo_farm_logo.png"
-import cibcLogo from "../assets/timeline/cibcLogo.png"
-import ibmLogo from "../assets/timeline/ibmlogo.png"
+import sendoFarmLogo from "../assets/timeline/sendo_farm_logo.webp"
+import cibcLogo from "../assets/timeline/cibcLogo.webp"
+import ibmLogo from "../assets/timeline/ibmlogo.webp"
 
 const Experience_Data = [
 

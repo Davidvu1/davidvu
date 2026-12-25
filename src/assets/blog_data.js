@@ -1,8 +1,8 @@
 // overwatch blog
 import overwatchlogo from './blog/my-involvement-in-esports-and-what-i-think/overwatchlogo.png'
-import canadapic from './blog/my-involvement-in-esports-and-what-i-think/teamcanadaowwc.png'
-import ccl2025 from './blog/my-involvement-in-esports-and-what-i-think/CCL2025.png'
-import top29s3 from './blog/my-involvement-in-esports-and-what-i-think/top29s3.png'
+import canadapic from './blog/my-involvement-in-esports-and-what-i-think/teamcanadaowwc.webp'
+import ccl2025 from './blog/my-involvement-in-esports-and-what-i-think/CCL2025.webp'
+import top29s3 from './blog/my-involvement-in-esports-and-what-i-think/top29s3.webp'
 // nats blog
 import natslogo from './blog/what-the-heck-is-nats/natslogo.png'
 import natslogobig from './blog/what-the-heck-is-nats/natslogobig.png'

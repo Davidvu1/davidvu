@@ -12,6 +12,8 @@ import Footer from './components/Footer/Footer'
 import Contact from './components/Contact/Contact'
 import BlogPage from './pages/BlogPage/BlogPage'
 import BlogPostPage from './pages/BlogPostPage/BlogPostPage'
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage'
+import { getPageMeta } from './seo'
 
 const MainPage = () => (
   <>
@@ -55,16 +57,32 @@ const ScrollToTop = () => {
   return null
 }
 
+// Built pages already have the right title; this covers moving between them
+const PageMeta = () => {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const { title, description, url } = getPageMeta(pathname)
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    if (url) document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+  }, [pathname])
+
+  return null
+}
+
 const App = () => {
   return (
     <>
       <Navbar />
       <ScrollProgress />
       <ScrollToTop />
+      <PageMeta />
       <Routes>
         <Route path="/" element={<MainPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <SpeedInsights />
     </>

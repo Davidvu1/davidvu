@@ -104,7 +104,7 @@ const Experience = () => {
               <div className="timeline-wire" />
               <div className="timeline-marker">
                 {exp.e_image ? (
-                  <img src={exp.e_image} alt="" className="timeline-marker-logo" />
+                  <img src={exp.e_image} alt="" className="timeline-marker-logo" loading="lazy" />
                 ) : (
                   <span className="timeline-marker-initial">{exp.e_name[0]}</span>
                 )}

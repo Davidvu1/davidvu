@@ -20,9 +20,7 @@ const getSpherePoints = (count) => {
 
 // Adapted from Magic UI's Icon Cloud. `copies` repeats the icons to fill the sphere.
 const IconCloud = ({ icons, copies = 2 }) => {
-  const [paused, setPaused] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
+  const [paused, setPaused] = useState(false)
   const cloudRef = useRef(null)
   const iconRefs = useRef([])
   const pausedRef = useRef(paused)
@@ -33,6 +31,10 @@ const IconCloud = ({ icons, copies = 2 }) => {
 
   const items = useMemo(() => Array.from({ length: copies }, () => icons).flat(), [icons, copies])
   const points = useMemo(() => getSpherePoints(items.length), [items.length])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true)
+  }, [])
 
   useEffect(() => {
     pausedRef.current = paused
