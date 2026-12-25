@@ -1,0 +1,53 @@
+.icon-cloud {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+.icon-cloud-sphere {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: grab;
+  user-select: none;
+  /* Horizontal swipes spin the cloud, vertical swipes still scroll the page */
+  touch-action: pan-y;
+}
+
+.icon-cloud-sphere:active {
+  cursor: grabbing;
+}
+
+.icon-cloud-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.icon-cloud-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #26282b;
+  color: #c3c6d3;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-cloud-toggle:hover {
+  color: #90b8f8;
+  border-color: #90b8f8;
+}

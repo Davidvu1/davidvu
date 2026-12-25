@@ -1,0 +1,118 @@
+.technologies-section {
+  background: #111416;
+  /* Wide side padding keeps the list clear of the scroll progress bar */
+  padding: 0 72px 128px;
+  overflow: hidden;
+}
+
+/* Two equal columns: the list stretches to the height of the globe */
+.technologies-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 520px));
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.technologies-inner .icon-cloud {
+  max-width: none;
+}
+
+.technologies-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Section header */
+.technologies-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.technologies-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -1.5px;
+  color: #e2e2e6;
+  line-height: 1;
+}
+
+.technologies-subtitle {
+  font-family: 'Inter', 'Outfit', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #c3c6d3;
+}
+
+/* Technology list */
+.technologies-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  list-style: none;
+}
+
+.technologies-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #26282b;
+}
+
+.technologies-item-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.technologies-item-name {
+  font-family: 'Inter', 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #e2e2e6;
+}
+
+/* ────────────────────────────────────────────
+   Responsive
+──────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .technologies-inner {
+    grid-template-columns: minmax(0, 520px);
+    justify-content: center;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .technologies-section {
+    padding: 0 24px 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .technologies-item {
+    gap: 12px;
+    padding: 8px 12px;
+  }
+
+  .technologies-item-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .technologies-item-name {
+    font-size: 14px;
+  }
+}

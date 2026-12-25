@@ -6,6 +6,7 @@ import ScrollProgress from './components/ScrollProgress/ScrollProgress'
 import Hero from './components/Hero/Hero'
 import Experience from './components/Experience/Experience'
 import Projects from './components/Projects/Projects'
+import Technologies from './components/Technologies/Technologies'
 import Blog from './components/Blog/Blog'
 import Footer from './components/Footer/Footer'
 import Contact from './components/Contact/Contact'
@@ -22,6 +23,9 @@ const MainPage = () => (
     </section>
     <section id="projects">
       <Projects />
+    </section>
+    <section id="technologies">
+      <Technologies />
     </section>
     <section id="blog">
       <Blog />
