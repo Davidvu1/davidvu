@@ -1,39 +1,15 @@
 .experience-section {
-  background: #26282b;
-  /* Wide side padding keeps entries clear of the scroll progress bar */
-  padding: 128px 72px;
+  background: var(--bg-alt);
+  /* The line's overrun already adds space below the last entry */
+  padding: var(--section-y) var(--page-x) var(--space-8);
 }
 
 .experience-inner {
-  max-width: 1280px;
+  max-width: var(--page-max);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 96px;
-}
-
-/* Section header */
-.experience-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.experience-title {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: clamp(28px, 3vw, 36px);
-  letter-spacing: -0.9px;
-  color: #e2e2e6;
-  text-align: center;
-}
-
-.experience-accent {
-  width: 48px;
-  height: 4px;
-  background: #5f85db;
-  border-radius: 2px;
+  gap: var(--header-gap);
 }
 
 /* ────────────────────────────────────────────
@@ -43,7 +19,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 96px;
+  gap: var(--space-8);
+  /* How far the ball carries the line past the last entry */
+  --line-overrun: 110px;
+  padding-bottom: var(--line-overrun);
 }
 
 .timeline-center-line {
@@ -57,7 +36,7 @@
   border-radius: 2px;
 }
 
-/* Faint track behind the line that gets drawn on scroll */
+/* Faint track showing the full distance the ball will travel */
 .experience-timeline::before {
   content: '';
   position: absolute;
@@ -96,29 +75,27 @@
 
 /* Dates and location, set straight on the background */
 .timeline-meta {
-  padding-top: 20px;
+  /* Centres the two lines on the logo */
+  padding-top: 22px;
 }
 
 .timeline-date {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 1.3;
-  color: #e2e2e6;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--text);
 }
 
 .timeline-location {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #a3a7b5;
+  font-size: var(--text-sm);
+  line-height: 24px;
+  color: var(--text-muted);
 }
 
 /* Note */
 .timeline-note {
-  background: #1b1d20;
-  border-radius: 3px;
-  padding: 26px 28px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-5);
 }
 
 /* Wire running from the logo to the note */
@@ -132,29 +109,15 @@
   transform-origin: right;
 }
 
-.timeline-company {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: clamp(22px, 2.2vw, 28px);
-  letter-spacing: -0.4px;
-  line-height: 1.15;
-  color: #ffffff;
-}
-
 .timeline-role {
-  margin-top: 4px;
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #a3a7b5;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 24px;
+  color: var(--text-muted);
 }
 
 .timeline-summary {
-  margin-top: 18px;
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-  color: #d4d6de;
+  margin-top: var(--space-4);
 }
 
 /* Circular marker on center line */
@@ -182,10 +145,10 @@
 }
 
 .timeline-marker-initial {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: 20px;
-  color: #5f85db;
+  color: var(--accent);
 }
 
 /* ────────────────────────────────────────────
@@ -193,16 +156,13 @@
 ──────────────────────────────────────────── */
 @media (max-width: 768px) {
   .experience-section {
-    padding: 80px 24px;
-  }
-
-  .experience-inner {
-    gap: 48px;
+    padding-bottom: var(--space-7);
   }
 
   .experience-timeline {
     padding-left: 64px;
-    gap: 56px;
+    gap: var(--space-7);
+    --line-overrun: 70px;
   }
 
   /* Line, track and tip move to the left edge, under the markers */
@@ -221,29 +181,17 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 14px;
+    gap: var(--space-3);
   }
 
   /* Dates sit above the note, level with the marker */
   .timeline-meta {
     order: -1;
-    padding-top: 2px;
-  }
-
-  .timeline-date {
-    font-size: 17px;
-  }
-
-  .timeline-location {
-    font-size: 14px;
+    padding-top: 0;
   }
 
   .timeline-wire {
     display: none;
-  }
-
-  .timeline-note {
-    padding: 20px;
   }
 
   .timeline-marker {

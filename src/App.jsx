@@ -15,24 +15,26 @@ import BlogPostPage from './pages/BlogPostPage/BlogPostPage'
 
 const MainPage = () => (
   <>
-    <section id="home">
-      <Hero />
-    </section>
-    <section id="experience">
-      <Experience />
-    </section>
-    <section id="projects">
-      <Projects />
-    </section>
-    <section id="technologies">
-      <Technologies />
-    </section>
-    <section id="blog">
-      <Blog />
-    </section>
-    <section id="contact">
-      <Contact />
-    </section>
+    <main>
+      <section id="home">
+        <Hero />
+      </section>
+      <section id="experience">
+        <Experience />
+      </section>
+      <section id="projects">
+        <Projects />
+      </section>
+      <section id="technologies">
+        <Technologies />
+      </section>
+      <section id="blog">
+        <Blog />
+      </section>
+      <section id="contact">
+        <Contact />
+      </section>
+    </main>
     <Footer />
   </>
 )

@@ -2,35 +2,47 @@ import React from 'react'
 import './Projects.css'
 import Project_Data from '../../assets/project_data'
 
-const rotations = [-2, 3, -1, 2]
+const listFormat = new Intl.ListFormat('en')
 
 const Projects = () => {
   return (
     <section className="projects-section">
       <div className="projects-inner">
         <div className="projects-header">
-          <h2 className="projects-title">Projects</h2>
-          <p className="projects-subtitle">Things I've Built.</p>
+          <h2>Projects</h2>
+          <p className="projects-subtitle">Things I've Built for fun.</p>
         </div>
 
-        <div className="projects-grid">
-          {Project_Data.map((project, index) => (
-            <div key={project.p_no} className="project-card-wrapper">
-              <div
-                className="project-card"
-                style={{ '--rotation': `${rotations[index] ?? 0}deg` }}
+        <div className="projects-list">
+          {Project_Data.map((project) => (
+            <article key={project.p_no} className="project">
+              <a
+                href={project.p_link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-media"
+                aria-label={`${project.p_name} on GitHub`}
               >
-                <img src={project.p_img} alt={project.p_name} className="project-card-img" />
-                <div className="project-card-overlay">
-                  <h3 className="project-overlay-name">{project.p_name}</h3>
-                  {project.tech_stack.length > 0 && (
-                    <span className="project-overlay-tags">
-                      {project.tech_stack.slice(0, 2).map(t => t.name).join(' / ')}
-                    </span>
-                  )}
-                </div>
+                <img src={project.p_img} alt={project.p_img_alt} className="project-img" />
+                {project.p_img_hover && (
+                  <img src={project.p_img_hover} alt="" className="project-img project-img--hover" />
+                )}
+              </a>
+
+              <div className="project-info">
+                <h3>{project.p_name}</h3>
+                <p className="project-desc">{project.p_desc}</p>
+                <p className="project-tech">Built with {listFormat.format(project.tech_stack)}</p>
+                <a
+                  href={project.p_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link"
+                >
+                  View on GitHub
+                </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

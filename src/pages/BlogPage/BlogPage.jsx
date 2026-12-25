@@ -16,11 +16,11 @@ const BlogPage = () => {
   }, [sortOrder])
 
   return (
-    <div className="blog-page">
+    <main className="blog-page">
       <div className="blog-page-inner">
         <div className="blog-page-header">
           <Link to="/" className="blog-page-back">← Back to home</Link>
-          <h1 className="blog-page-title">YapSection</h1>
+          <h1>YapSection</h1>
           <p className="blog-page-subtitle">
             This is where I write about the bajillion things I learn in tech or document things outside of it.
           </p>
@@ -28,10 +28,11 @@ const BlogPage = () => {
 
         <div className="blog-page-sort">
           <span className="blog-page-sort-label">Sort by</span>
-          <div className="blog-page-sort-options">
+          <div className="blog-page-sort-options" role="group" aria-label="Sort posts">
             <button
               type="button"
               className={`blog-page-sort-btn ${sortOrder === 'newest' ? 'blog-page-sort-btn--active' : ''}`}
+              aria-pressed={sortOrder === 'newest'}
               onClick={() => setSortOrder('newest')}
             >
               Newest
@@ -39,6 +40,7 @@ const BlogPage = () => {
             <button
               type="button"
               className={`blog-page-sort-btn ${sortOrder === 'oldest' ? 'blog-page-sort-btn--active' : ''}`}
+              aria-pressed={sortOrder === 'oldest'}
               onClick={() => setSortOrder('oldest')}
             >
               Oldest
@@ -53,18 +55,16 @@ const BlogPage = () => {
               to={`/blog/${post.b_slug}`}
               className="blog-page-item"
             >
-              <div className="blog-page-item-meta">
-                <span className="blog-page-item-category">{post.b_category}</span>
-                <time className="blog-page-item-date">{post.b_date}</time>
-              </div>
               <h2 className="blog-page-item-title">{post.b_title}</h2>
+              <p className="blog-page-item-meta">
+                {post.b_category}, <time>{post.b_date}</time>
+              </p>
               <p className="blog-page-item-excerpt">{post.b_excerpt}</p>
-              <span className="blog-page-item-read">Read post →</span>
             </Link>
           ))}
         </div>
       </div>
-    </div>
+    </main>
   )
 }
 

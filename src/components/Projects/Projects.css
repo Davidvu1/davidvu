@@ -1,154 +1,89 @@
 .projects-section {
-  background: #111416;
-  /* Wide side padding keeps content clear of the scroll progress bar */
-  padding: 128px 72px;
-  overflow: hidden;
+  background: var(--bg);
+  padding: var(--section-y) var(--page-x);
 }
 
 .projects-inner {
-  max-width: 1280px;
+  max-width: var(--page-max);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 80px;
-}
-
-/* Section header */
-.projects-header {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.projects-title {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 800;
-  font-size: clamp(36px, 4vw, 48px);
-  letter-spacing: -2.4px;
-  color: #e2e2e6;
-  line-height: 1;
+  gap: var(--header-gap);
 }
 
 .projects-subtitle {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #c3c6d3;
-  max-width: 320px;
+  margin-top: var(--space-2);
 }
 
-/* ────────────────────────────────────────────
-   Project Grid
-──────────────────────────────────────────── */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 96px 48px;
-}
-
-.project-card-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.project-card {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 8px solid rgba(53, 57, 65, 0.1);
-  box-shadow: 0 40px 60px -15px rgba(226, 226, 230, 0.06);
-  transform: rotate(var(--rotation, 0deg));
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-}
-
-.project-card:hover {
-  transform: rotate(0deg) scale(1.02);
-  box-shadow: 0 40px 60px -15px rgba(95, 133, 219, 0.25);
-}
-
-.project-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Hover overlay */
-.project-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(95, 133, 219, 0.85);
+/* Screenshot beside the details */
+.projects-list {
   display: flex;
   flex-direction: column;
+  gap: var(--space-8);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  padding: 32px;
+  gap: var(--space-7);
 }
 
-.project-card:hover .project-card-overlay {
-  opacity: 1;
+.project-media {
+  position: relative;
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
-.project-overlay-name {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 24px;
-  color: white;
-  text-align: center;
-  line-height: 1.33;
+.project-media:hover {
+  outline: 2px solid var(--accent);
 }
 
-.project-overlay-tags {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-  text-align: center;
+/* Swaps instantly, the way a terminal redraws */
+.project-img--hover {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
 }
 
-/* ────────────────────────────────────────────
-   Responsive
-──────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .projects-section {
-    padding: 80px 24px;
-  }
-
-  .projects-inner {
-    gap: 40px;
-  }
-
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .project-card {
-    aspect-ratio: 3 / 4;
-    border-width: 1px;
-  }
-
-  .project-overlay-name {
-    font-size: 16px;
-  }
+.project-media:hover .project-img--hover,
+.project-media:focus-visible .project-img--hover {
+  visibility: visible;
 }
 
-@media (max-width: 480px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
+.project-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
-  .project-card {
-    aspect-ratio: 16 / 10;
+.project-desc {
+  margin-top: var(--space-2);
+}
+
+.project-tech {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.project-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
   }
 }

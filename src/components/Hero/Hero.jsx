@@ -9,10 +9,9 @@ import email from '../../assets/social-icons/envelope.svg'
 const Hero = () => {
   return (
     <div className="hero-section">
-      {/* ── Desktop Layout ── */}
-      <div className="hero-desktop">
+      <div className="hero-inner">
         <div className="hero-content">
-          <span className="hero-label">(ง •̀_•́)ง _______ (︶︹︶)</span>
+          <p className="hero-label" aria-hidden="true">(ง •̀_•́)ง _______ (︶︹︶)</p>
           <h1 className="hero-heading">Hi!! I'm David.</h1>
           <p className="hero-bio">
             I'm a 3rd year CS student at the University of Toronto
@@ -28,7 +27,7 @@ const Hero = () => {
               rel="noopener noreferrer"
               className="hero-btn hero-btn--github"
             >
-              <img src={github} alt="GitHub" className="hero-btn-icon" />
+              <img src={github} alt="" className="hero-btn-icon" />
               <span>GitHub</span>
             </a>
             <a
@@ -37,11 +36,11 @@ const Hero = () => {
               rel="noopener noreferrer"
               className="hero-btn hero-btn--linkedin"
             >
-              <img src={linkedin} alt="LinkedIn" className="hero-btn-icon" />
+              <img src={linkedin} alt="" className="hero-btn-icon" />
               <span>LinkedIn</span>
             </a>
             <a href="#contact" className="hero-btn hero-btn--email">
-              <img src={email} alt="Email" className="hero-btn-icon" />
+              <img src={email} alt="" className="hero-btn-icon" />
               <span>Email</span>
             </a>
           </div>
@@ -54,43 +53,6 @@ const Hero = () => {
           <div className="hero-sticker hero-sticker--front">
             <img src={profile_img} alt="David Vu" />
           </div>
-        </div>
-      </div>
-
-      {/* ── Mobile Layout ── */}
-      <div className="hero-mobile">
-        <div className="hero-mobile-sticker-area">
-          <div className="hero-mobile-sticker hero-mobile-sticker--left">
-            <img src={profile_img} alt="David Vu" />
-          </div>
-          <div className="hero-mobile-sticker hero-mobile-sticker--right">
-            <img src={me_img} alt="" />
-          </div>
-          <h1 className="hero-mobile-heading">
-            David Vu
-          </h1>
-        </div>
-
-        <div className="hero-mobile-social">
-          <a
-            href="https://github.com/Davidvu1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-mobile-social-btn"
-          >
-            <img src={github} alt="GitHub" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/vudavid2/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-mobile-social-btn"
-          >
-            <img src={linkedin} alt="LinkedIn" />
-          </a>
-          <a href="mailto:davidvu1021@gmail.com" className="hero-mobile-social-btn">
-            <img src={email} alt="Email" />
-          </a>
         </div>
       </div>
     </div>

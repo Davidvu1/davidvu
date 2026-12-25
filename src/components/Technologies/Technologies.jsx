@@ -9,7 +9,7 @@ const Technologies = () => {
       <div className="technologies-inner">
         <div className="technologies-content">
           <div className="technologies-header">
-            <h2 className="technologies-title">Tech Stack</h2>
+            <h2>Tech Stack</h2>
             <p className="technologies-subtitle">Technologies I have used.</p>
           </div>
 
@@ -17,7 +17,7 @@ const Technologies = () => {
             {Technology_Data.map(({ name, icon }) => (
               <li key={name} className="technologies-item">
                 <img src={icon} alt="" className="technologies-item-icon" />
-                <span className="technologies-item-name">{name}</span>
+                {name}
               </li>
             ))}
           </ul>

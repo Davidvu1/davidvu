@@ -1,142 +1,101 @@
 .post-page {
   min-height: 100vh;
-  background: #26282b;
-  padding: 120px 32px 100px;
+  padding: calc(var(--nav-height) + var(--space-7)) var(--page-x) var(--section-y);
 }
 
+/* About 75 characters a line */
 .post-page-inner {
-  max-width: 900px;
+  max-width: 600px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
 }
 
 .post-page-back {
-  font-family: 'Outfit', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  color: #5f85db;
+  display: inline-block;
+  padding: var(--space-1) 0;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 24px;
+  color: var(--accent-light);
   text-decoration: none;
-  width: fit-content;
-  transition: color 0.2s ease;
 }
 
 .post-page-back:hover {
-  color: #90b8f8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Header */
 .post-page-header {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.post-page-header h1 {
+  font-size: clamp(34px, 4vw, 44px);
 }
 
 .post-page-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.post-page-category {
-  font-family: 'Outfit', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #5f85db;
-  background: rgba(95, 133, 219, 0.12);
-  padding: 3px 10px;
-  border-radius: 9999px;
-}
-
-.post-page-date {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-size: 13px;
-  color: #64748b;
-}
-
-.post-page-title {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 800;
-  font-size: clamp(28px, 4vw, 40px);
-  letter-spacing: -1.5px;
-  color: #e2e2e6;
-  line-height: 1.15;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
 }
 
 .post-page-excerpt {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
-  color: #90b8f8;
-  font-style: italic;
+  margin-top: var(--space-4);
 }
 
-.post-page-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.post-page-content-image {
-  width: 100%;
-  display: block;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #353941;
-  margin: 8px 0 12px;
-}
-
-/* Article body */
-.post-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.post-page-content p {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-size: 16px;
-  line-height: 1.8;
-  color: #c3c6d3;
-}
-
-.post-page-content-link {
-  color: #90b8f8;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  transition: color 0.2s ease;
-}
-
-.post-page-content-link:hover {
-  color: #5f85db;
+/* Article: headings sit close to the text they introduce */
+.post-page-content > * {
+  margin-top: 20px;
 }
 
 .post-page-content h2 {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 22px;
-  color: #e2e2e6;
-  letter-spacing: -0.5px;
-  margin-top: 16px;
+  margin-top: var(--space-7);
+  font-size: 28px;
+}
+
+.post-page-content > h2:first-child {
+  margin-top: var(--space-6);
 }
 
 .post-page-content h3 {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 18px;
-  color: #e2e2e6;
-  letter-spacing: -0.3px;
-  margin-top: 8px;
+  margin-top: var(--space-6);
+  font-size: 22px;
 }
 
-@media (max-width: 768px) {
-  .post-page {
-    padding: 100px 20px 80px;
-  }
+.post-page-content :is(h2, h3) + * {
+  margin-top: var(--space-3);
+}
 
-  .post-page-inner {
-    gap: 32px;
-  }
+.post-page-content p {
+  line-height: 1.65;
+}
+
+.post-page-content-image {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.post-page-content > * + .post-page-content-image {
+  margin-top: var(--space-6);
+}
+
+.post-page-content > :is(h2, h3) + .post-page-content-image {
+  margin-top: var(--space-4);
+}
+
+/* Text after an image describes it */
+.post-page-content-image + p {
+  margin-top: var(--space-3);
+}
+
+.post-page-content-link {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.post-page-content-link:hover {
+  color: #ffffff;
 }

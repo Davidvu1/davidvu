@@ -65,12 +65,15 @@ const Experience = () => {
       }
     )
 
-    // Late images and fonts change the page height, so re-measure once they arrive
+    // Re-measure when the timeline changes size, or when late images and fonts move it
     const refresh = () => ScrollTrigger.refresh()
+    const resizeObserver = new ResizeObserver(refresh)
+    resizeObserver.observe(timeline, { box: 'border-box' })
     window.addEventListener('load', refresh)
     document.fonts.ready.then(refresh)
 
     return () => {
+      resizeObserver.disconnect()
       window.removeEventListener('load', refresh)
       mm.revert()
     }
@@ -79,10 +82,7 @@ const Experience = () => {
   return (
     <section className="experience-section">
       <div className="experience-inner">
-        <div className="experience-header">
-          <h2 className="experience-title">My Work Experience</h2>
-          <div className="experience-accent" />
-        </div>
+        <h2>My Work Experience</h2>
 
         <div className="experience-timeline" ref={timelineRef}>
           <div className="timeline-center-line" />

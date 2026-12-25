@@ -1,134 +1,35 @@
 .contact {
-  min-height: 100vh;
+  background: var(--bg);
+  padding: var(--section-y) var(--page-x);
+}
+
+.contact-inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.contact-list {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  background: #111416;
-  color: white;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  margin-top: var(--space-6);
 }
 
-.contact h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 700;
-  margin-bottom: 3rem;
-  text-align: center;
-  color: #e2e2e6;
-  letter-spacing: -1px;
+.contact-label {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
 }
 
-.contact-content {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  max-width: 600px;
-  width: 100%;
+.contact-email {
+  font-size: clamp(20px, 2vw, 24px);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
 }
 
-.email-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  padding: 2rem;
-  background: #353941;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  transition: all 0.3s ease;
-}
-
-.email-section:hover {
-  border-color: #5f85db;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(95, 133, 219, 0.2);
-}
-
-.email-icon {
-  width: 48px;
-  height: 48px;
-  filter: brightness(0) invert(0.5);
-  transition: all 0.3s ease;
-}
-
-.email-section:hover .email-icon {
-  filter: brightness(0) saturate(100%) invert(55%) sepia(50%) saturate(600%) hue-rotate(195deg) brightness(95%);
-}
-
-.email-info {
-  text-align: center;
-  flex: 1;
-}
-
-.email-info h3 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #90b8f8;
-}
-
-.email-info p {
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #c3c6d3;
-  margin: 0;
-  word-break: break-all;
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .contact {
-    padding: 1.5rem;
-  }
-
-  .contact h1 {
-    margin-bottom: 2rem;
-  }
-
-  .contact-content {
-    gap: 2rem;
-  }
-
-  .email-section {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.5rem;
-    gap: 1rem;
-  }
-
-  .email-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .email-info h3 {
-    font-size: 1.2rem;
-  }
-
-  .email-info p {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact {
-    padding: 1rem;
-  }
-
-  .email-section {
-    padding: 1.2rem;
-  }
-
-  .email-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .email-info h3 {
-    font-size: 1.1rem;
-  }
-
-  .email-info p {
-    font-size: 0.95rem;
-  }
+.contact-email:hover {
+  color: var(--accent-light);
 }

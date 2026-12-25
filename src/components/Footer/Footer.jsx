@@ -11,15 +11,13 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      <div className="footer-inner">
-        <nav className="footer-nav">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className="footer-link">
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
+      <nav className="footer-nav" aria-label="Footer">
+        {links.map((link) => (
+          <a key={link.href} href={link.href} className="footer-link">
+            {link.label}
+          </a>
+        ))}
+      </nav>
     </footer>
   )
 }

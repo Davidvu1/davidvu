@@ -1,5 +1,56 @@
 @import "tailwindcss";
 
+:root {
+  /* Type */
+  --font-heading: 'Zilla Slab', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --text-sm: 16px;
+  --text-base: 18px;
+  --text-h3: 24px;
+  --text-h2: clamp(32px, 3.4vw, 40px);
+  --text-h1: clamp(42px, 5vw, 64px);
+  --leading-body: 1.55;
+  --leading-heading: 1.15;
+
+  /* Spacing: every gap on the site comes from this scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Page layout: the side padding keeps content clear of the scroll progress bar */
+  --nav-height: 72px;
+  --page-max: 1120px;
+  --page-x: 72px;
+  --section-y: var(--space-9);
+  --header-gap: var(--space-7);
+
+  /* Colour */
+  --bg: #111416;
+  --bg-alt: #26282b;
+  --surface: #1b1d20;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #e2e2e6;
+  --text-body: #d4d6de;
+  --text-muted: #a3a7b5;
+  --accent: #5f85db;
+  --accent-light: #90b8f8;
+  --radius: 4px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-x: 24px;
+    --section-y: var(--space-8);
+    --header-gap: var(--space-6);
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,12 +62,49 @@ html {
 }
 
 section {
-  scroll-margin-top: 80px;
+  scroll-margin-top: var(--nav-height);
 }
 
 body {
-  background: #111416;
-  color: white;
-  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

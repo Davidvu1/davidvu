@@ -1,89 +1,64 @@
 .hero-section {
-  background: #111416;
-  min-height: 100vh;
+  background: var(--bg);
   overflow: hidden;
 }
 
-/* ────────────────────────────────────────────
-   Desktop Hero
-──────────────────────────────────────────── */
-.hero-desktop {
+.hero-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1280px;
+  gap: var(--space-7);
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: calc(var(--page-max) + 2 * var(--page-x));
   margin: 0 auto;
-  padding: 152px 72px 200px;
-  min-height: 819px;
-  gap: 32px;
+  padding: calc(var(--nav-height) + var(--space-7)) var(--page-x) var(--section-y);
 }
 
-/* Left column */
 .hero-content {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  max-width: 480px;
 }
 
 .hero-label {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-  color: #5f85db;
+  font-size: var(--text-sm);
+  color: var(--accent-light);
 }
 
 .hero-heading {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 800;
-  font-size: clamp(48px, 5vw, 72px);
-  letter-spacing: -3.6px;
-  color: #e2e2e6;
-  line-height: 1;
+  margin-top: var(--space-3);
 }
 
 .hero-bio {
-  font-family: 'Inter', 'Outfit', sans-serif;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.625;
-  color: #c3c6d3;
-  max-width: 448px;
-  padding-top: 15px;
+  margin-top: var(--space-5);
 }
 
 .hero-actions {
   display: flex;
-  gap: 16px;
-  align-items: center;
-  padding-top: 24px;
   flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .hero-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 24px;
-  border-radius: 9999px;
+  gap: var(--space-2);
+  padding: 10px var(--space-4);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: 24px;
+  color: #ffffff;
   text-decoration: none;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  color: white;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  white-space: nowrap;
 }
 
 .hero-btn:hover {
-  opacity: 0.85;
-  transform: translateY(-1px);
+  filter: brightness(1.15);
 }
 
 .hero-btn--github {
-  background: #5f85db;
+  background: var(--accent);
 }
 
 .hero-btn--linkedin {
@@ -92,7 +67,6 @@
 
 .hero-btn--email {
   background: #353941;
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .hero-btn-icon {
@@ -102,197 +76,73 @@
   filter: brightness(0) invert(1);
 }
 
-/* Right column: sticker images */
+/* Photos: sized in percentages so the pair scales as one */
 .hero-stickers {
-  flex: 1;
   position: relative;
-  height: 480px;
+  flex: none;
+  width: min(46vw, 584px);
+  aspect-ratio: 584 / 440;
 }
 
 .hero-sticker {
   position: absolute;
-  border-radius: 12px;
   overflow: hidden;
-  border: 6px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
 }
 
 .hero-sticker img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
-/* Back sticker: abstract/secondary image */
 .hero-sticker--back {
-  width: 290px;
-  height: 365px;
-  right: 300px;
-  top: 40px;
+  left: 5%;
+  top: 9%;
+  width: 46%;
+  aspect-ratio: 290 / 365;
   transform: rotate(-10deg);
 }
 
-/* Front sticker: portrait */
 .hero-sticker--front {
-  width: 310px;
-  height: 415px;
-  right: 0px;
-  top: 10px;
+  right: 2%;
+  top: 2%;
+  width: 51%;
+  aspect-ratio: 310 / 415;
   transform: rotate(3deg);
 }
 
-/* Status badge on front sticker */
-.hero-status-badge {
-  position: absolute;
-  bottom: -32px;
-  right: -27px;
-  transform: rotate(-6deg);
-  background: #37393c;
-  border: 1px solid rgba(67, 70, 81, 0.1);
-  border-radius: 12px;
-  padding: 14px 17px;
-  box-shadow: 0 40px 60px -15px rgba(226, 226, 230, 0.08);
-  white-space: nowrap;
-}
-
-.hero-status-label {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 400;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #5f85db;
-  margin-bottom: 4px;
-}
-
-.hero-status-text {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  color: #e2e2e6;
-}
-
-/* ────────────────────────────────────────────
-   Mobile Hero
-──────────────────────────────────────────── */
-.hero-mobile {
-  display: none;
-  flex-direction: column;
-  gap: 32px;
-  padding: 96px 24px 128px;
-}
-
-.hero-mobile-sticker-area {
-  position: relative;
-  height: 420px;
-}
-
-/* Left sticker (portrait) */
-.hero-mobile-sticker {
-  position: absolute;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(67, 70, 81, 0.15);
-  box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.3);
-}
-
-.hero-mobile-sticker img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-mobile-sticker--left {
-  width: 155px;
-  height: 207px;
-  left: 4px;
-  top: 20px;
-  transform: rotate(-6deg);
-  background: #1e2023;
-}
-
-.hero-mobile-sticker--right {
-  width: 180px;
-  height: 232px;
-  right: 4px;
-  top: 90px;
-  transform: rotate(4deg);
-  background: #1e2023;
-}
-
-.hero-mobile-heading {
-  position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 900;
-  font-size: 48px;
-  letter-spacing: -2.4px;
-  line-height: 1.25;
-  color: #e2e2e6;
-  z-index: 2;
-}
-
-/* Mobile social buttons */
-.hero-mobile-social {
-  display: flex;
-  gap: 16px;
-}
-
-.hero-mobile-social-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 9999px;
-  background: #1a1c1f;
-  border: 1px solid rgba(67, 70, 81, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
-
-.hero-mobile-social-btn:hover {
-  border-color: #5f85db;
-}
-
-.hero-mobile-social-btn img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  filter: brightness(0) invert(0.7);
-}
-
-/* ────────────────────────────────────────────
-   Responsive switches
-──────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .hero-desktop {
-    display: none;
+/* Photos move above the text once the two no longer fit side by side */
+@media (max-width: 1023px) {
+  .hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-6);
+    padding-top: calc(var(--nav-height) + var(--space-5));
   }
 
-  .hero-mobile {
-    display: flex;
+  .hero-content {
+    flex: none;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .hero-stickers {
+    order: -1;
+    width: min(100%, 440px);
   }
 }
 
-@media (min-width: 769px) and (max-width: 1100px) {
-  .hero-desktop {
-    padding: 120px 72px 160px;
+/* Keeps all three buttons on one line */
+@media (max-width: 480px) {
+  .hero-actions {
+    gap: var(--space-2);
   }
 
-  .hero-sticker--back {
-    width: 200px;
-    height: 256px;
-    right: 120px;
-  }
-
-  .hero-sticker--front {
-    width: 224px;
-    height: 300px;
-    right: -10px;
+  .hero-btn {
+    padding-inline: var(--space-3);
   }
 }

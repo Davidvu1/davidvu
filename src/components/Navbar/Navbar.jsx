@@ -136,7 +136,8 @@ const Navbar = () => {
         <button
           className="navbar-hamburger"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label="Menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X size={22} color="#e2e2e6" /> : <Menu size={22} color="#e2e2e6" />}
         </button>

@@ -1,27 +1,26 @@
-
 import React from 'react'
 import './Contact.css'
-import email from '../../assets/social-icons/envelope.svg'
+
+const emails = [
+  { label: 'School', address: 'david.vu@mail.utoronto.ca' },
+  { label: 'Personal', address: 'davidvu1021@gmail.com' },
+]
 
 const Contact = () => {
   return (
-    <div className='contact' id='contact'>
-      <h1>Contact Me</h1>
-      <div className="contact-content">
-        <div className="email-section">
-          <img src={email} alt="Email" className="email-icon" />
-          <div className="email-info">
-            <h3>School</h3>
-            <p>david.vu@mail.utoronto.ca</p>
-          </div>
-        </div>
-        <div className="email-section">
-          <img src={email} alt="Email" className="email-icon" />
-          <div className="email-info">
-            <h3>Personal</h3>
-            <p>davidvu1021@gmail.com</p>
-          </div>
-        </div>
+    <div className="contact">
+      <div className="contact-inner">
+        <h2>Contact Me</h2>
+        <dl className="contact-list">
+          {emails.map(({ label, address }) => (
+            <div key={label}>
+              <dt className="contact-label">{label}</dt>
+              <dd>
+                <a href={`mailto:${address}`} className="contact-email">{address}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   )
