@@ -13,6 +13,8 @@ import react_icon from './projects/tech-icons/react.svg'
 import angular_icon from './projects/tech-icons/Angular.svg'
 import nats_icon from './projects/tech-icons/NATS.svg'
 import solace_icon from './projects/tech-icons/Solace.svg'
+import prometheus_icon from './projects/tech-icons/Prometheus.svg'
+import grafana_icon from './projects/tech-icons/Grafana.svg'
 
 // Displayed in this order, so keep each group together
 const Technology_Data = [
@@ -36,6 +38,8 @@ const Technology_Data = [
   { name: 'Angular', icon: angular_icon },
   { name: 'NATS', icon: nats_icon },
   { name: 'Solace', icon: solace_icon },
+  { name: 'Prometheus', icon: prometheus_icon },
+  { name: 'Grafana', icon: grafana_icon },
 ]
 
 export default Technology_Data
