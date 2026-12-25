@@ -13,7 +13,7 @@
   justify-content: space-between;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 152px 32px 200px;
+  padding: 152px 72px 200px;
   min-height: 819px;
   gap: 32px;
 }
@@ -281,7 +281,7 @@
 
 @media (min-width: 769px) and (max-width: 1100px) {
   .hero-desktop {
-    padding: 120px 32px 160px;
+    padding: 120px 72px 160px;
   }
 
   .hero-sticker--back {

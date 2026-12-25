@@ -1,6 +1,7 @@
 .blog-section {
   background: #26282b;
-  padding: 128px 32px;
+  /* Wide side padding keeps content clear of the scroll progress bar */
+  padding: 128px 72px;
 }
 
 .blog-inner {

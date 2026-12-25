@@ -2,38 +2,67 @@
   position: fixed;
   top: 112px;
   bottom: 32px;
-  left: 28px;
+  left: 23px;
   height: auto;
-  width: 6px;
+  width: 16px;
   z-index: 40;
   pointer-events: none;
 }
 
+/* Overwatch-style ultimate meter: slanted pellets with a thin line beside them */
 .scroll-progress-track {
   position: relative;
-  width: 6px;
   height: 100%;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.1);
+  transform: skewY(-12deg);
 }
 
+/* The mask cuts a solid colour into pellets. "round" resizes them slightly so a
+   whole number always fits, whatever the screen height. */
+.scroll-progress-pellets {
+  --pellet: linear-gradient(#000 calc(100% - 3px), transparent 0);
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.16);
+  mask:
+    var(--pellet) right top / 11px 11px no-repeat round,
+    var(--pellet) left top / 2px 44px no-repeat round;
+}
+
+/* Revealed from the top down with clip-path, so pellets light up without stretching */
 .scroll-progress-fill {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  clip-path: inset(0 0 100% 0);
+}
+
+.scroll-progress-fill .scroll-progress-pellets {
   background: #5f85db;
-  border-radius: 9999px;
-  transform: scaleY(0);
-  transform-origin: top center;
-  will-change: transform;
+}
+
+/* Gold fades in over the blue during Transcendence */
+.scroll-progress-fill .scroll-progress-pellets::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #5f85db, #ffc42e 60%, #fff0a0);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.scroll-progress--transcended .scroll-progress-fill .scroll-progress-pellets::after {
+  opacity: 1;
 }
 
 .scroll-progress-sprite {
   position: absolute;
   left: 50%;
   top: 0;
+  will-change: top;
+  z-index: 2;
+}
+
+.scroll-progress-idle {
+  position: absolute;
   width: 56px;
   height: 56.3px;
   transform: translate(-50%, -50%);
@@ -43,8 +72,82 @@
   image-rendering: pixelated;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
   animation: zenyatta-idle 1.35s steps(9) infinite;
-  will-change: top;
-  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
+.scroll-progress--transcended .scroll-progress-idle {
+  opacity: 0;
+}
+
+/* Transcendence: starts at the idle sprite's size and spot, then rises clear of the
+   screen edge and grows to 128px, where one art pixel is exactly one CSS pixel */
+.scroll-progress-ultimate {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.654);
+  transition: transform 0.5s ease-in, opacity 0.2s ease 0.3s;
+}
+
+.scroll-progress--transcended .scroll-progress-ultimate {
+  opacity: 1;
+  transform: translate(calc(-50% + 42px), calc(-50% - 42px));
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.15s ease;
+}
+
+.scroll-progress-aura {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 90, 0.5), rgba(255, 176, 30, 0.18) 45%, transparent 70%);
+}
+
+.scroll-progress-transcendence {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: calc(128px * 9) 128px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 6px rgba(255, 196, 46, 0.8));
+}
+
+/* Only animate while he is visible */
+.scroll-progress--transcended .scroll-progress-aura {
+  animation: zenyatta-aura 1.8s ease-in-out infinite alternate;
+}
+
+.scroll-progress--transcended .scroll-progress-transcendence {
+  animation:
+    zenyatta-transcendence 1.35s steps(9) infinite,
+    zenyatta-flash 0.7s ease-out;
+}
+
+@keyframes zenyatta-transcendence {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: calc(-128px * 9) 0;
+  }
+}
+
+@keyframes zenyatta-aura {
+  from {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* Burst of white light as he transforms */
+@keyframes zenyatta-flash {
+  from {
+    filter: brightness(4) drop-shadow(0 0 20px #ffffff);
+  }
 }
 
 @keyframes zenyatta-idle {
@@ -58,12 +161,12 @@
 
 @media (max-width: 1024px) {
   .scroll-progress {
-    left: 16px;
+    left: 11px;
     top: 96px;
     bottom: 20px;
   }
 
-  .scroll-progress-sprite {
+  .scroll-progress-idle {
     width: 42px;
     height: 42.2px;
     background-size: calc(42px * 9) 42.2px;
@@ -80,8 +183,29 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .scroll-progress-ultimate {
+    transform: translate(-50%, -50%) scale(0.49);
+  }
+
+  .scroll-progress--transcended .scroll-progress-ultimate {
+    transform: translate(calc(-50% + 52px), calc(-50% - 52px));
+  }
+}
+
 @media (max-width: 768px) {
   .scroll-progress {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress--transcended .scroll-progress-ultimate {
+    transition: opacity 0.3s ease;
+  }
+
+  .scroll-progress--transcended .scroll-progress-aura,
+  .scroll-progress--transcended .scroll-progress-transcendence {
+    animation: none;
   }
 }
