@@ -6,7 +6,7 @@ import top29s3 from './blog/my-involvement-in-esports-and-what-i-think/top29s3.w
 // nats blog
 import natslogo from './blog/what-the-heck-is-nats/natslogo.png'
 import natslogobig from './blog/what-the-heck-is-nats/natslogobig.png'
-import msdiagram from './blog/what-the-heck-is-nats/msarch.png'
+import msdiagram from './blog/what-the-heck-is-nats/monolith-vs-microservices.svg'
 
 
 const Blog_Data = [
@@ -73,8 +73,7 @@ const Blog_Data = [
     \n
     First, we must understand what a microservices architecture is, and figure out why we should even use it for our software.
 
-    ![microservices diagram |80%|!left](msdiagram)
-    image from: https://www.jellyfishtechnologies.com/monolithic-vs-microservices-pros-cons-use-cases/
+    ![A monolith is one app with one database. Microservices are separate services, each with its own database, connected by network hops|100%|!left](msdiagram)
     
     In a monolithic architecture, we are not going to have many network hops as shown in the diagram above.
 
