@@ -90,6 +90,7 @@
 }
 
 .post-page-content-link {
+  overflow-wrap: anywhere;
   color: var(--accent-light);
   text-decoration: underline;
   text-decoration-thickness: 1px;

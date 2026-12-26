@@ -76,7 +76,7 @@ const Blog_Data = [
     ![microservices diagram |80%|!left](msdiagram)
     image from: https://www.jellyfishtechnologies.com/monolithic-vs-microservices-pros-cons-use-cases/
     
-    In a monolithic archtecture, we are not going to have many network hops as shown in the diagram above.
+    In a monolithic architecture, we are not going to have many network hops as shown in the diagram above.
 
 
 
