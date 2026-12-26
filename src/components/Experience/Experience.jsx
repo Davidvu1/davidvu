@@ -43,17 +43,21 @@ const Experience = () => {
 
         q('.timeline-entry').forEach((entry) => {
           const part = gsap.utils.selector(entry)
+          // Hide each part up front: relying on from() tweens to do it left the first entry
+          // visible in Safari
+          gsap.set(part('.timeline-marker'), { scale: 0 })
+          gsap.set(part('.timeline-wire'), { scaleX: 0 })
+          gsap.set(part('.timeline-meta'), { opacity: 0 })
+          // Notes unroll away from the line, which is on their left on mobile
+          gsap.set(part('.timeline-note'), {
+            clipPath: conditions.isDesktop ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)',
+          })
+
           const reveal = gsap.timeline({ paused: true })
-            .from(part('.timeline-marker'), { scale: 0, duration: 0.35, ease: 'back.out(1.7)' })
-            .from(part('.timeline-wire'), { scaleX: 0, duration: 0.15, ease: 'none' }, 0.2)
-            // Notes unroll away from the line, which is on their left on mobile
-            .fromTo(
-              part('.timeline-note'),
-              { clipPath: conditions.isDesktop ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' },
-              { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.out' },
-              0.3
-            )
-            .from(part('.timeline-meta'), { opacity: 0, duration: 0.3 }, 0.3)
+            .to(part('.timeline-marker'), { scale: 1, duration: 0.35, ease: 'back.out(1.7)' })
+            .to(part('.timeline-wire'), { scaleX: 1, duration: 0.15, ease: 'none' }, 0.2)
+            .to(part('.timeline-note'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.out' }, 0.3)
+            .to(part('.timeline-meta'), { opacity: 1, duration: 0.3 }, 0.3)
 
           ScrollTrigger.create({
             trigger: entry,
