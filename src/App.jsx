@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import Navbar from './components/Navbar/Navbar'
 import ScrollProgress from './components/ScrollProgress/ScrollProgress'
+import Preloader from './components/Preloader/Preloader'
 import Hero from './components/Hero/Hero'
 import Experience from './components/Experience/Experience'
 import Projects from './components/Projects/Projects'
@@ -17,6 +18,7 @@ import { getPageMeta } from './seo'
 
 const MainPage = () => (
   <>
+    <Preloader />
     <main>
       <section id="home">
         <Hero />

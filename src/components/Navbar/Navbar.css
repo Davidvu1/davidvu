@@ -5,7 +5,11 @@
   right: 0;
   z-index: 1000;
   background: var(--bg);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background-color 0.2s ease;
+}
+
+.navbar--over-photo {
+  background: transparent;
 }
 
 .navbar--hidden {

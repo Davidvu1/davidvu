@@ -1,0 +1,71 @@
+.preloader {
+  display: none;
+}
+
+/* Clears itself if the script that should close it never runs */
+.intro .preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  animation: preloader-timeout 0s 12s forwards;
+}
+
+@keyframes preloader-timeout {
+  to {
+    visibility: hidden;
+  }
+}
+
+.preloader-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+.preloader-meter {
+  --size: min(460px, 80vw, 70vh);
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  top: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  overflow: visible;
+}
+
+.preloader-empty {
+  fill: rgba(255, 255, 255, 0.2);
+}
+
+.preloader-filled,
+.preloader-inner {
+  fill: #eba934;
+}
+
+.preloader-number {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 13;
+}
+
+/* 9 frames of 128px, side by side */
+.preloader-sprite {
+  position: absolute;
+  left: calc(50% - 64px);
+  top: calc(50% - 64px);
+  width: 128px;
+  height: 128px;
+  background-size: 1152px 128px;
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: preloader-sprite 1.35s steps(9) infinite;
+}
+
+@keyframes preloader-sprite {
+  to {
+    background-position: -1152px 0;
+  }
+}

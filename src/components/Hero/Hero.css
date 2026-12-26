@@ -1,23 +1,28 @@
 .hero-section {
+  /* Text column, and where the photo starts to its right */
+  --hero-text: min(400px, max(33vw, 356px));
+  --hero-photo-x: calc(max(var(--page-x), 50vw - var(--page-max) / 2) + var(--hero-text) + 40px);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg);
   overflow: hidden;
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-7);
   min-height: 100vh;
   min-height: 100svh;
   max-width: calc(var(--page-max) + 2 * var(--page-x));
   margin: 0 auto;
-  padding: calc(var(--nav-height) + var(--space-7)) var(--page-x) var(--section-y);
+  padding: calc(var(--nav-height) + var(--space-5)) var(--page-x) var(--space-7);
 }
 
 .hero-content {
-  flex: 1;
-  max-width: 480px;
+  width: var(--hero-text);
 }
 
 .hero-label {
@@ -26,7 +31,10 @@
 }
 
 .hero-heading {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: clamp(64px, 8vw, 116px);
+  line-height: 0.92;
+  white-space: nowrap;
 }
 
 .hero-bio {
@@ -37,7 +45,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 
 .hero-btn {
@@ -76,63 +84,130 @@
   filter: brightness(0) invert(1);
 }
 
-/* Photos: sized in percentages so the pair scales as one */
-.hero-stickers {
-  position: relative;
-  flex: none;
-  width: min(46vw, 584px);
-  aspect-ratio: 584 / 440;
-}
-
-.hero-sticker {
+/* The photo fades in over the stretched edge, which fades out under the text */
+.hero-photo img,
+.hero-photo-edge img {
   position: absolute;
-  overflow: hidden;
-  border-radius: 8px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
-}
-
-.hero-sticker img {
-  display: block;
-  width: 100%;
+  top: 0;
   height: 100%;
+  max-width: none;
   object-fit: cover;
+  object-position: 50% 62%;
 }
 
-.hero-sticker--back {
-  left: 5%;
-  top: 9%;
-  width: 46%;
-  aspect-ratio: 290 / 365;
-  transform: rotate(-10deg);
+.hero-photo img {
+  left: var(--hero-photo-x);
+  width: calc(100% - var(--hero-photo-x));
+  transform-origin: 0 50%;
+  mask-image: linear-gradient(to right, transparent, #000 200px);
 }
 
-.hero-sticker--front {
-  right: 2%;
-  top: 2%;
-  width: 51%;
-  aspect-ratio: 310 / 415;
-  transform: rotate(3deg);
+.hero-photo-edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--hero-photo-x) + 200px);
+  overflow: hidden;
+  transform-origin: var(--hero-photo-x) 50%;
+  mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.62),
+    rgba(0, 0, 0, 0.5) 200px,
+    rgba(0, 0, 0, 0.28) 400px,
+    rgba(0, 0, 0, 0.1) 580px,
+    transparent 740px
+  );
 }
 
-/* Photos move above the text once the two no longer fit side by side */
-@media (max-width: 1023px) {
-  .hero-inner {
+.hero-photo-edge img {
+  left: calc(100% + 60px);
+  width: calc(100vw - var(--hero-photo-x));
+  transform: scaleX(-8);
+  transform-origin: 0 50%;
+  filter: blur(5px);
+}
+
+/* Darkens the photo behind the nav links, and ends it softly at the bottom */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 20, 22, 0.8),
+    rgba(17, 20, 22, 0) 16%,
+    rgba(17, 20, 22, 0) 82%,
+    var(--bg)
+  );
+}
+
+/* Photo on top, fading out behind the start of the text */
+@media (max-width: 900px) {
+  .hero-section {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: var(--space-6);
-    padding-top: calc(var(--nav-height) + var(--space-5));
+  }
+
+  .hero-photo {
+    display: flex;
+    flex: 1 0 auto;
+    min-height: 90vw;
+    margin-bottom: -100px;
+    position: relative;
+  }
+
+  .hero-photo img {
+    left: -8%;
+    width: 125%;
+    object-position: 50% 55%;
+    mask-image: linear-gradient(to top, transparent, rgba(0, 0, 0, 0.32) 100px, #000 230px);
+  }
+
+  .hero-photo-edge {
+    display: none;
+  }
+
+  .hero-section::after {
+    background: linear-gradient(to bottom, rgba(17, 20, 22, 0.8), rgba(17, 20, 22, 0) 110px);
+  }
+
+  .hero-inner {
+    width: 100%;
+    min-height: 0;
+    padding-block: var(--space-3) var(--space-5);
   }
 
   .hero-content {
-    flex: none;
     width: 100%;
-    max-width: 600px;
+    max-width: 640px;
   }
 
-  .hero-stickers {
-    order: -1;
-    width: min(100%, 440px);
+  .hero-heading {
+    margin-top: var(--space-2);
+    font-size: clamp(40px, 12.4vw, 88px);
+    line-height: 1;
+  }
+
+  .hero-break {
+    display: none;
+  }
+
+  .hero-bio,
+  .hero-actions {
+    margin-top: var(--space-4);
+  }
+}
+
+/* The phone crop is already framed on David, so show its full width from the top */
+@media (max-width: 600px) {
+  .hero-photo {
+    min-height: 390px;
+  }
+
+  .hero-photo img {
+    left: 0;
+    width: 100%;
+    object-position: 50% 0;
+    mask-image: linear-gradient(to top, transparent 10%, rgba(0, 0, 0, 0.2) 28%, #000 52%);
   }
 }
 

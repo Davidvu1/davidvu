@@ -11,6 +11,7 @@ const SETTLE_STABLE_FRAMES = 6
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [atTop, setAtTop] = useState(true)
   const suppressHideRef = useRef(false)
   const scrollGenerationRef = useRef(0)
   const navigate = useNavigate()
@@ -26,6 +27,7 @@ const Navbar = () => {
 
       window.requestAnimationFrame(() => {
         const currentY = window.scrollY
+        setAtTop(currentY <= HIDE_AFTER_PX)
 
         // A nav link triggered this scroll (e.g. clicking "Projects") — keep the
         // navbar visible for the duration of that programmatic scroll.
@@ -113,8 +115,13 @@ const Navbar = () => {
     { label: 'Projects', id: 'projects' },
   ]
 
+  // The home page photo runs up behind the navbar
+  const overPhoto = location.pathname === '/' && atTop && !mobileMenuOpen
+
   return (
-    <header className={`navbar ${hidden && !mobileMenuOpen ? 'navbar--hidden' : ''}`}>
+    <header
+      className={`navbar ${hidden && !mobileMenuOpen ? 'navbar--hidden' : ''} ${overPhoto ? 'navbar--over-photo' : ''}`}
+    >
       <div className="navbar-inner">
         <button className="navbar-logo" onClick={() => scrollToSection('home')}>
           David Vu
