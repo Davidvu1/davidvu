@@ -6,6 +6,7 @@ import top29s3 from './blog/my-involvement-in-esports-and-what-i-think/top29s3.w
 // nats blog
 import natslogo from './blog/what-the-heck-is-nats/natslogo.png'
 import natslogobig from './blog/what-the-heck-is-nats/natslogobig.png'
+import msdiagram from './blog/what-the-heck-is-nats/msarch.png'
 
 
 const Blog_Data = [
@@ -57,19 +58,25 @@ const Blog_Data = [
     b_image: natslogo,
     b_images: {
       logo: natslogobig,
+      msdiagram: msdiagram,
 
     },
     b_content: `
 
     ## Introduction:
     At work, one of the tools I had to learn was NATS. Not Network Address Translation in networking, but a messaging system for real-time communication and distributed systems by Synadia. \n
-    Like many messaging systems in a microservices architecture, NATS is pretty deep. Interesting. But deep. My brain definitely did explode learning NATS! Hopefully this blog post helps explain NATS at a basic level!
+    Like many messaging systems in a microservices architecture, NATS is pretty deep and interesting. There is definitely a lot to tackle!
     ![NATS logo|80%|!left](logo)
 
     ## The Basics:
     To explain NATS first, we must first explore why we should use NATS. What "problem" does NATS aim to solve?
     \n
     First, we must understand what a microservices architecture is, and figure out why we should even use it for our software.
+
+    ![microservices diagram |80%|!left](msdiagram)
+    image from: https://www.jellyfishtechnologies.com/monolithic-vs-microservices-pros-cons-use-cases/
+    
+    In a monolithic archtecture, we are not going to have many network hops as shown in the diagram above.
 
 
 
